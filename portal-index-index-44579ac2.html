@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 简明指南与访问提醒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            color: #1e2a3a;
+            background-color: #f7f9fc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Hero 深色头图 ===== */
+        .hero {
+            background: linear-gradient(145deg, #0b1a2e 0%, #1a2f44 100%);
+            color: #f0f4fa;
+            padding: 80px 0 72px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #3b8fc2, #67b8e0, #3b8fc2);
+            opacity: 0.6;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #8ac4f0, #c2e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #b6cee6;
+            max-width: 700px;
+            margin: 0 auto 10px;
+            font-weight: 300;
+        }
+
+        .hero .guide-tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #c9def2;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== 通用 section ===== */
+        section {
+            padding: 56px 0;
+        }
+
+        .section-title {
+            font-size: 1.65rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+            color: #132635;
+            letter-spacing: -0.01em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: #3b8fc2;
+            margin-top: 6px;
+            border-radius: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px 24px;
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(0, 20, 40, 0.04);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 28px rgba(0, 20, 40, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a2f44;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #3d4f63;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e9f0f8;
+            color: #1a4b6e;
+            font-size: 0.75rem;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        /* ===== 说明区 / 提醒 ===== */
+        .reminder-box {
+            background: #eef4fa;
+            border-left: 5px solid #3b8fc2;
+            padding: 22px 28px;
+            border-radius: 14px;
+            margin: 24px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 14px 20px;
+        }
+
+        .reminder-box .icon {
+            font-size: 2rem;
+            line-height: 1;
+            color: #3b8fc2;
+        }
+
+        .reminder-box .text {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .reminder-box .text strong {
+            color: #0f2c40;
+        }
+
+        /* ===== FAQ 摘要 ===== */
+        .faq-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #dfe8f0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #1a2f44;
+            margin-bottom: 6px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .faq-question::before {
+            content: "▸";
+            color: #3b8fc2;
+            font-weight: 700;
+        }
+
+        .faq-answer {
+            color: #4a5d72;
+            font-size: 0.92rem;
+            padding-left: 22px;
+        }
+
+        .faq-answer a {
+            color: #1e7bb0;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 500;
+        }
+
+        .faq-answer a:hover {
+            color: #0b4b73;
+        }
+
+        /* ===== 链接样式 ===== */
+        a {
+            color: #1e7bb0;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        a:hover {
+            color: #0b4b73;
+            text-decoration: underline;
+        }
+
+        .link-card {
+            background: #f0f6fd;
+            border-radius: 14px;
+            padding: 24px 28px;
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .link-card p {
+            font-size: 1.05rem;
+            color: #1e2a3a;
+        }
+
+        .link-card a {
+            font-weight: 600;
+            color: #1a6a9e;
+            border-bottom: 2px solid transparent;
+        }
+
+        .link-card a:hover {
+            border-bottom-color: #1a6a9e;
+            text-decoration: none;
+        }
+
+        /* ===== 底部 ===== */
+        footer {
+            background: #0f1e2e;
+            color: #a5bccf;
+            padding: 32px 0 28px;
+            text-align: center;
+            font-size: 0.88rem;
+            line-height: 1.8;
+            border-top: 1px solid #1f3348;
+        }
+
+        footer a {
+            color: #8fc1e0;
+            text-decoration: underline;
+        }
+
+        footer a:hover {
+            color: #b3d9f2;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 820px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .reminder-box {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero {
+                padding: 56px 0 48px;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .card {
+                padding: 20px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="container">
+            <h1>与 <span>爱游戏</span> 相伴 · 每一步都清晰</h1>
+            <p class="sub">从了解平台到顺畅访问，一份生活化的简明指南，帮你节省时间、避开弯路。</p>
+            <span class="guide-tag">📘 访问提醒 · 实用指引</span>
+        </div>
+    </header>
+
+    <!-- ===== 优势区：为什么选这个视角 ===== -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">为什么需要一份“访问指南”</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <span class="badge">日常场景</span>
+                    <h3>不再反复摸索</h3>
+                    <p>无论是新朋友还是老用户，每次遇到地址变动、网络限制或界面更新，都可能让人卡住片刻。一份轻量的提醒，能让你把精力放回内容本身。</p>
+                </div>
+                <div class="card">
+                    <span class="badge">实用习惯</span>
+                    <h3>安全与效率并重</h3>
+                    <p>记住几个关键原则：使用官方渠道、留意页面细节、保持浏览器更新。这些简单动作，能大幅降低误入仿站或钓鱼页面的风险。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 说明区 + 访问提醒 ===== -->
+    <section style="background: #ffffff; padding-top: 32px;">
+        <div class="container">
+            <h2 class="section-title">访问要点 · 一目了然</h2>
+            <div class="reminder-box">
+                <div class="icon">🔍</div>
+                <div class="text">
+                    <strong>首选官方直达</strong><br>
+                    每次访问时，直接在浏览器地址栏输入 <a href="https://portal-index-igame.com">爱游戏</a> 的完整域名。避免通过搜索引擎结果页或第三方链接跳转，这是最基础也最有效的安全习惯。
+                </div>
+            </div>
+
+            <div class="reminder-box">
+                <div class="icon">📌</div>
+                <div class="text">
+                    <strong>收藏夹 + 书签栏</strong><br>
+                    把 <a href="https://portal-index-igame.com">爱游戏</a> 添加到浏览器书签，下次访问只需一键。同时定期检查书签链接是否有异常变动，保持收藏夹整洁。
+                </div>
+            </div>
+
+            <div class="reminder-box">
+                <div class="icon">🛡️</div>
+                <div class="text">
+                    <strong>留意页面环境</strong><br>
+                    登录前确认网址栏显示 https 以及锁形图标。不在公共电脑上保存密码，并避免通过来历不明的二维码或短链接进入任何与 <a href="https://portal-index-igame.com">爱游戏</a> 相关的页面。
+                </div>
+            </div>
+
+            <!-- 额外说明：自然融入链接的句子 -->
+            <p style="margin-top: 18px; color: #3d4f63; font-size: 0.95rem; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;">
+                如果你已经熟悉平台操作，不妨直接前往 <a href="https://portal-index-igame.com">爱游戏</a> 体验；若是初次接触，建议先浏览下方 FAQ 摘要，快速了解常见疑问。
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FAQ 摘要 ===== -->
+    <section style="background: #f7f9fc;">
+        <div class="container">
+            <h2 class="section-title">常见疑问 · 摘要</h2>
+            <div style="background: white; border-radius: 20px; padding: 16px 24px 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.02);">
+                <div class="faq-item">
+                    <div class="faq-question">爱游戏 的官方地址是什么？</div>
+                    <div class="faq-answer">
+                        唯一官网为 <a href="https://portal-index-igame.com">爱游戏</a>，请认准域名拼写。如遇到页面打不开，优先检查网络或尝试更换 DNS，不要使用来路不明的“镜像站”。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">是否需要注册或下载额外软件？</div>
+                    <div class="faq-answer">
+                        大部分功能通过浏览器即可使用。部分服务可能要求注册账户，请通过官网指引完成。无需安装任何非官方推荐的插件或客户端。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">怎样反馈问题或提出建议？</div>
+                    <div class="faq-answer">
+                        通常可以在 <a href="https://portal-index-igame.com">爱游戏</a> 页面底部找到联系入口。建议先查看帮助中心或常见问题页面，很多疑问已有详细解答。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">如何确保访问过程更流畅？</div>
+                    <div class="faq-answer">
+                        清理浏览器缓存、关闭不必要的扩展程序、保持网络稳定。若长期访问缓慢，可尝试切换网络环境或咨询宽带服务商。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 链接卡片：自然嵌入 -->
+            <div class="link-card">
+                <p>还没有收藏地址？现在就记下 <a href="https://portal-index-igame.com">爱游戏</a>，方便下次直接打开。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 底部链接 ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://portal-index-igame.com">爱游戏</a>
+                <span style="opacity:0.4;">·</span>
+                <a href="#">使用帮助</a>
+                <span style="opacity:0.4;">·</span>
+                <a href="#">安全提示</a>
+                <span style="opacity:0.4;">·</span>
+                <a href="#">隐私说明</a>
+            </div>
+            <p style="font-size: 0.82rem; opacity: 0.7;">
+                本页面为独立介绍与提醒，内容仅供一般参考。访问时请以官网实际页面为准。<br>
+                保持良好习惯，享受数字生活。
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
